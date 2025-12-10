@@ -1,38 +1,578 @@
-.App {
-  text-align: center;
+:root {
+  --absher-green: #0f8c4a;
+  --absher-light: #f5f8f7;
+  --text-main: #222;
+  --text-muted: #777;
+  --border-soft: #e0e6e4;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  background-color: var(--absher-light);
+  font-family: "Tajawal", sans-serif;
+  direction: rtl;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
+}
+
+/* الهيدر */
+.header {
+  background-color: #fff;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.75rem 2rem;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--absher-green);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.nav-link.active {
+  background-color: var(--absher-green);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* المحتوى */
+.content {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 1rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--text-main);
+}
+
+.page-help {
+  background-color: #fff;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* البحث */
+.search-box {
+  background-color: #fff;
+  padding: 0.8rem;
+  border-radius: 999px;
+  display: flex;
+  border: 1px solid var(--border-soft);
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.search-btn {
+  background-color: var(--absher-green);
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+/* ويدجت الخط الزمني للمستخدم */
+.user-timeline {
+  margin-top: 1.2rem;
+  background-color: #fff;
+  border-radius: 1rem;
+  border: 1px solid var(--border-soft);
+  padding: 1rem 1.2rem;
+}
+
+.user-timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e4f4ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.timeline-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.timeline-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* خطوات الخط الزمني */
+.user-timeline-steps {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0.2rem 0 0;
+  font-size: 0.8rem;
+}
+
+.user-timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+}
+
+.user-timeline-step .circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--border-soft);
+}
+
+/* حالة منتهية */
+.user-timeline-step-done {
+  color: var(--absher-green);
+}
+
+.user-timeline-step-done .circle {
+  background-color: var(--absher-green);
+  border-color: var(--absher-green);
+}
+
+/* حالة حالية */
+.user-timeline-step-current {
+  color: var(--absher-green);
+}
+
+.user-timeline-step-current .circle {
+  border-color: var(--absher-green);
+  background-color: #fff;
+}
+
+/* حالة معلّقة */
+.user-timeline-step-pending {
+  opacity: 0.7;
+}
+
+/* الفلاتر */
+.filters-row {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.filter-group label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-muted);
+}
+
+.filter-select {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  padding: 0.4rem 0.8rem;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+/* قسم الخدمات */
+.services-section {
+  margin-top: 2rem;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+.no-results {
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--border-soft);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.service-card {
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.service-sector {
+  font-size: 0.75rem;
+  color: var(--absher-green);
+  background-color: #e4f4ea;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.service-title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.service-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.service-meta {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--absher-green);
+  color: #fff;
+}
+
+.badge-outline {
+  background-color: #fff;
+  color: var(--absher-green);
+  border: 1px solid var(--absher-green);
+}
+
+/* الخط الزمني */
+.service-timeline {
+  list-style: none;
+  margin: 0.75rem 0 0.5rem;
+  padding: 0;
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-muted);
+}
+
+.timeline-step .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--border-soft);
+}
+
+.timeline-step.done .dot {
+  background-color: var(--absher-green);
+  border-color: var(--absher-green);
+}
+
+.timeline-step.current .dot {
+  background-color: #fff;
+  border-color: var(--absher-green);
+}
+
+.details-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  background-color: transparent;
+  color: var(--absher-green);
+  border: 1px solid var(--absher-green);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* ريسبونسيف */
+@media (max-width: 900px) {
+  .filters-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  to {
-    transform: rotate(360deg);
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (max-width: 600px) {
+  .filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+.documents-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.document-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.4rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border-soft);
+  background-color: #fafdfc;
+  font-size: 0.8rem;
+}
+
+.doc-main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #e4f4ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-name {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.doc-status {
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.doc-meta {
+  display: flex;
+  align-items: center;
+}
+
+.doc-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+/* ألوان حسب الحالة */
+.document-danger {
+  border-color: #f8d7da;
+  background-color: #fff5f6;
+}
+
+.document-danger .doc-badge {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.document-warning {
+  border-color: #ffeeba;
+  background-color: #fffaf0;
+}
+
+.document-warning .doc-badge {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.document-ok {
+  border-color: #b6e4c5;
+  background-color: #f3fbf6;
+}
+
+.document-ok .doc-badge {
+  background-color: var(--absher-green);
+  color: #fff;
+}
+
+.document-info {
+  border-color: #bee5eb;
+  background-color: #f5fcff;
+}
+
+.document-info .doc-badge {
+  background-color: #17a2b8;
+  color: #fff;
+}
+/* =========================
+   لوحة معلوماتي - Dashboard
+   ========================= */
+
+.dashboard-page {
+  padding-inline: 3rem;
+}
+
+/* نفس الروح حقت أبشر: كروت في شبكة */
+.dashboard-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* الكرت الأساسي */
+.info-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* كروت الوثائق الرقمية أصغر شوي */
+.info-card-small {
+  padding-block: 1rem;
+}
+
+.info-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.info-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.info-card-icon {
+  font-size: 1.5rem;
+}
+
+.info-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* زر "تفاصيل أكثر" بشكل حبة كابسولة */
+.pill-link {
+  border: none;
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.78rem;
+  background: #ecfdf5;
+  color: #15803d;
+  cursor: pointer;
+}
+
+.pill-link:hover {
+  background: #dcfce7;
+}
+
+/* قائمة العناصر داخل الكرت */
+.info-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.info-card-list li + li {
+  margin-top: 0.25rem;
+}
+
+/* كروت وثائقي الحكومية */
+.gov-doc-card {
+  border-style: dashed;
+}
+
+.gov-doc-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #047857;
+  margin-bottom: 0.25rem;
+}
+
+.gov-doc-desc {
+  font-size: 0.8rem;
+  color: #4b5563;
 }
