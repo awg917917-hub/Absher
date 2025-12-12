@@ -1091,3 +1091,13 @@ body {
   font-size: 13px;
   text-align: center;
 }
+.hero-slider {
+  pointer-events: none;
+}
+.demo-annotation {
+  pointer-events: none;
+}
+.login-panel {
+  position: relative;
+  z-index: 10;
+}

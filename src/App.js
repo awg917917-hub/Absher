@@ -19,7 +19,6 @@ const documentsStatus = [
   { id: 3, type: "العمالة المنزلية", statusText: "إقامة سارية حتى 1447/02/10", level: "ok", badge: "لا يوجد إجراء حاليًا" },
   { id: 4, type: "السجل التجاري", statusText: "مغلق في وزارة التجارة – ما زال ظاهرًا لدى بعض الجهات", level: "info", badge: "يمكن متابعة حالة الإغلاق" },
 ]
-
 // بيانات الخدمات
 const allServices = [
   {
@@ -90,6 +89,42 @@ const govDocumentsCards = [
 
 const HomePage = () => {
   const [showPassword, setShowPassword] = useState(false)
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+  const [otp, setOtp] = useState("")
+  const [serverOtp, setServerOtp] = useState("")
+  const [step, setStep] = useState("login")
+  const [error, setError] = useState("")
+
+  const [extraPass, setExtraPass] = useState("")
+
+  const startLogin = (e) => {
+    e.preventDefault()
+    setError("")
+
+    // ديمو: دخول صحيح فقط بهذه القيم
+    if (username.trim() !== "admin" || password.trim() !== "1234") {
+      setError("اسم المستخدم أو كلمة المرور غير صحيحة")
+      return
+    }
+
+    const generated = String(Math.floor(100000 + Math.random() * 900000))
+    setServerOtp(generated)
+    setStep("mfa")
+    console.log("Demo OTP:", generated)
+  }
+
+  const verifyOtp = (e) => {
+    e.preventDefault()
+    setError("")
+
+    if (otp.trim() !== serverOtp) {
+      setError("الـ OTP خطأ — أدخلي الرمز الصحيح")
+      return
+    }
+
+    setStep("done")
+  }
 
   return (
     <main className="home-container">
@@ -98,8 +133,72 @@ const HomePage = () => {
         <span className="demo-label">درع أبشر السلوكي</span>
         <span className="demo-arrow">➜</span>
       </div>
-
       <section className="login-panel">
+        <h2 className="login-title">تسجيل الدخول</h2>
+
+        {/* رسالة الخطأ */}
+        {error && <p className="error-text">{error}</p>}
+
+        {/* ====== STEP 1: LOGIN ====== */}
+        {step === "login" && (
+          <form onSubmit={startLogin}>
+            <div className="form-group">
+              <label>اسم المستخدم أو رقم الهوية</label>
+              <input type="text" className="input" placeholder="اسم المستخدم أو رقم الهوية" value={username} onChange={(e) => setUsername(e.target.value)} />
+            </div>
+
+            <div className="form-group">
+              <label>كلمة المرور</label>
+              <div className="password-wrapper">
+                <input type={showPassword ? "text" : "password"} className="input" placeholder="كلمة المرور" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="icon-button small" onClick={() => setShowPassword((v) => !v)}>
+                  👁
+                </button>
+              </div>
+            </div>
+
+            <button className="link-like" type="button">
+              نسيت كلمة المرور؟
+            </button>
+
+            {/* 👇 هذا أهم سطر */}
+            {/* 
+            <button className="primary-button" type="submit" onClick={startLogin}>
+              تسجيل الدخول
+            </button> */}
+            <button className="primary-button" type="submit" onClick={startLogin}>
+              تسجيل الدخول
+            </button>
+
+            <button className="link-like" type="button">
+              مستخدم جديد؟
+            </button>
+          </form>
+        )}
+
+        {/* ====== STEP 2: MFA / OTP ====== */}
+        {step === "mfa" && (
+          <form onSubmit={verifyOtp}>
+            <div className="form-group">
+              <label>رمز التحقق (OTP)</label>
+              <input type="text" className="input" placeholder="أدخل رمز التحقق" value={otp} onChange={(e) => setOtp(e.target.value)} />
+            </div>
+
+            <button className="primary-button" type="submit">
+              تأكيد الرمز
+            </button>
+          </form>
+        )}
+
+        {/* ====== STEP 3: SUCCESS ====== */}
+        {step === "done" && (
+          <div className="success-box">
+            <p>✅ تم تسجيل الدخول بنجاح</p>
+          </div>
+        )}
+      </section>
+
+      {/* <section className="login-panel">
         <h2 className="login-title">تسجيل الدخول</h2>
 
         <div className="form-group">
@@ -126,7 +225,7 @@ const HomePage = () => {
         <button className="link-like" type="button">
           مستخدم جديد؟
         </button>
-      </section>
+      </section> */}
 
       <section className="hero-slider" />
     </main>
