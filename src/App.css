@@ -576,3 +576,518 @@ body {
   font-size: 0.8rem;
   color: #4b5563;
 }
+/* ====== Absher Header + Layout ====== */
+/* .absher-page {
+  min-height: 100vh;
+  background: #f5f8f7;
+}
+
+.absher-header {
+  background: #fff;
+  border-bottom: 1px solid #e0e6e4;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0f8c4a;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo-title {
+  font-weight: 800;
+  color: #0f8c4a;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.logo-sub {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #374151;
+}
+.link-text {
+  font-size: 13px;
+  color: #374151;
+}
+.divider {
+  width: 1px;
+  height: 16px;
+  background: #e5e7eb;
+  margin: 0 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  border: 1px solid #e0e6e4;
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #374151;
+}
+.nav-btn.active {
+  background: #0f8c4a;
+  border-color: #0f8c4a;
+  color: #fff;
+}
+
+.burger-button {
+  width: 42px;
+  height: 36px;
+  border: 1px solid #e0e6e4;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.burger-button span {
+  height: 2px;
+  background: #111827;
+  border-radius: 2px;
+  display: block;
+}
+
+.icon-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.icon-button.small {
+  border: 1px solid #e0e6e4;
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: #fff;
+}
+
+.absher-main {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 18px;
+}
+.hero-empty {
+  background: #fff;
+  border: 1px solid #e0e6e4;
+  border-radius: 18px;
+  min-height: 320px;
+}
+
+.login-card {
+  background: #fff;
+  border: 1px solid #e0e6e4;
+  border-radius: 18px;
+  padding: 18px;
+}
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.input {
+  width: 100%;
+  border: 1px solid #e0e6e4;
+  border-radius: 12px;
+  padding: 10px 12px;
+} */
+/* ======================
+   الصفحة الرئيسية – أبشر
+====================== */
+
+.home-container {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.login-panel {
+  background: #fff;
+  border: 1px solid #e0e6e4;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.login-title {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #e0e6e4;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-button {
+  width: 100%;
+  background: #0f8c4a;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.link-like {
+  background: none;
+  border: none;
+  color: #0f8c4a;
+  cursor: pointer;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.captcha-box {
+  margin-top: 12px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.captcha-text {
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* ======= البانر ======= */
+
+.hero-slider {
+  background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url("https://via.placeholder.com/1200x600");
+  background-size: cover;
+  background-position: center;
+  border-radius: 18px;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  color: #fff;
+}
+
+.hero-title {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  font-size: 18px;
+}
+/* =========================
+   Annotation Arrows (Demo)
+========================= */
+
+.home-annotated {
+  position: relative;
+}
+
+/* الشكل العام */
+.annotation {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+  font-weight: 600;
+  color: #0f8c4a;
+}
+
+.annotation-text {
+  background: #ffffff;
+  border: 1px solid #0f8c4a;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.annotation-arrow {
+  font-size: 28px;
+}
+
+/* ===== سهم تسجيل الدخول ===== */
+.arrow-login {
+  top: 120px;
+  left: -10px;
+}
+
+/* ===== سهم الخدمات ولوحة معلوماتي ===== */
+.arrow-services {
+  top: 40px;
+  right: 120px;
+  flex-direction: row-reverse;
+}
+/* ============ Demo Annotations (Final Correct) ============ */
+
+.app {
+  position: relative;
+}
+
+.demo-annotation {
+  position: absolute;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.demo-label {
+  background: #ffffff;
+  border: 1px solid #0f8c4a;
+  color: #0f8c4a;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.demo-arrow {
+  color: #0f8c4a;
+  font-size: 36px;
+  font-weight: 900;
+}
+
+/* 🔹 درع أبشر السلوكي -> تسجيل الدخول */
+.demo-login {
+  top: 170px; /* فوق كرت تسجيل الدخول */
+  right: 260px; /* باتجاه الكرت */
+}
+
+/* 🔹 تطوير تطبيق أبشر -> التابات بالأعلى */
+.demo-tabs {
+  top: 80px; /* مستوى التابات */
+  left: 120px; /* باتجاه دليل الخدمات / لوحة معلوماتي */
+}
+/* ============ Demo Highlight (Top Arrow) ============ */
+
+.demo-annotation {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* مكان السهم فوق التابات */
+.demo-tabs-top {
+  top: 10px; /* فوق الهيدر */
+  left: 50%; /* منتصف الصفحة */
+  transform: translateX(-50%);
+}
+
+/* التظليل الأحمر */
+.demo-highlight {
+  background: rgba(220, 38, 38, 0.15); /* أحمر شفاف */
+  border: 2px dashed #dc2626;
+  border-radius: 16px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* الأيقونة */
+.demo-icon {
+  font-size: 34px;
+  color: #dc2626;
+  font-weight: 900;
+}
+
+/* النص */
+.demo-label {
+  background: #ffffff;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* ====== Demo Highlight (Top + Pulse) ====== */
+
+.demo-annotation {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.demo-tabs-top {
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.demo-highlight {
+  background: rgba(220, 38, 38, 0.15);
+  border: 2px dashed #dc2626;
+  border-radius: 16px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-icon {
+  font-size: 34px;
+  color: #dc2626;
+  font-weight: 900;
+}
+
+.demo-label {
+  background: #ffffff;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ====== Pulse Animation ====== */
+.pulse {
+  animation: pulse-red 1.8s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+  }
+  70% {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 0 0 18px rgba(220, 38, 38, 0);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+/* ===== Demo Annotations ===== */
+
+.demo-annotation {
+  position: absolute;
+  z-index: 999;
+  background: #fff5f5;
+  border: 2px dashed #e53935;
+  border-radius: 14px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e53935;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.demo-under-tab {
+  top: 46px;
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.demo-login-right {
+  top: 120px;
+  right: 420px;
+}
+
+.demo-arrow {
+  font-size: 18px;
+}
+
+.pulse {
+  animation: pulseRed 1.3s infinite;
+}
+
+@keyframes pulseRed {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(229, 57, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+  }
+}
+
+/* عشان nav-with-demo */
+.nav-with-demo {
+  position: relative;
+}
+/* ===== Dashboard Paid Services Annotation ===== */
+
+.demo-dashboard-down {
+  position: relative;
+  margin: 12px auto 0;
+  width: fit-content;
+  background: #fff5f5;
+  border: 2px dashed #e53935;
+  border-radius: 14px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e53935;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
