@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/Absher/static/css/main.242c34c2.css",
+    "main.js": "/Absher/static/js/main.62e4d04d.js",
+    "index.html": "/Absher/index.html",
+    "main.242c34c2.css.map": "/Absher/static/css/main.242c34c2.css.map",
+    "main.62e4d04d.js.map": "/Absher/static/js/main.62e4d04d.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.242c34c2.css",
+    "static/js/main.62e4d04d.js"
+  ]
+}
